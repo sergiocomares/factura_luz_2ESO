@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoding the electricity bill | Descifrando la factura de la luz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="kicker">FINAL PRODUCT - ALGEBRA</div>
+      <h1>Decoding the electricity bill</h1>
+      <p class="subtitle es">Descifrando la factura de la luz</p>
+
+      <div class="hero-strip">
+        <article class="hero-card">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="28" width="48" height="26" rx="4" stroke="#25607a" stroke-width="3" />
+              <path d="M18 26V16l14-8 14 8v10" stroke="#25607a" stroke-width="3" />
+              <circle cx="32" cy="40" r="4" fill="#25607a" />
+              <path d="M32 44v8" stroke="#25607a" stroke-width="3" />
+            </svg>
+          </div>
+          <div>
+            <strong>Home consumption</strong><br />
+            <span class="es">Consumo en casa</span>
+          </div>
+        </article>
+
+        <article class="hero-card">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="14" y="8" width="36" height="48" rx="6" stroke="#25607a" stroke-width="3" />
+              <path d="M24 22h16M24 32h16M24 42h10" stroke="#25607a" stroke-width="3" />
+              <circle cx="42" cy="42" r="3" fill="#f6b26b" />
+            </svg>
+          </div>
+          <div>
+            <strong>Understand your bill</strong><br />
+            <span class="es">Entiende tu factura</span>
+          </div>
+        </article>
+
+        <article class="hero-card">
+          <div class="illustration" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="20" r="10" stroke="#25607a" stroke-width="3" />
+              <path d="M32 30v22M20 40h24" stroke="#25607a" stroke-width="3" />
+              <path d="M32 14l3 5h-6l3-5z" fill="#7fc97f" />
+            </svg>
+          </div>
+          <div>
+            <strong>Save energy</strong><br />
+            <span class="es">Ahorra energía</span>
+          </div>
+        </article>
+      </div>
+    </header>
+
+    <section class="content">
+      <section class="section-card">
+        <h2>0) Before we start | <span class="es">Antes de empezar</span></h2>
+        <p class="panel-note">Quick ideas for 2 ESO students. <span class="es">Ideas rápidas para alumnado de 2 ESO.</span></p>
+        <div class="prelearn-grid">
+          <article class="prelearn-item">
+            <h3>What is kW?</h3>
+            <p>kW is power: how many devices can work at the same time. <span class="es">kW es potencia.</span></p>
+          </article>
+          <article class="prelearn-item">
+            <h3>What is kWh?</h3>
+            <p>kWh is energy used over time. If you use more hours, you use more kWh.</p>
+          </article>
+          <article class="prelearn-item">
+            <h3>Why taxes?</h3>
+            <p>Your bill includes taxes and VAT. <span class="es">La factura incluye impuestos e IVA.</span></p>
+          </article>
+          <article class="prelearn-item">
+            <h3>Goal of this app</h3>
+            <p>Understand each part and learn what variable helps reduce the total.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>1) Input data | <span class="es">Datos de entrada</span></h2>
+        <p class="panel-note">Complete the values and click Calculate. <span class="es">Completa los valores y pulsa Calculate.</span></p>
+        <div class="grid-inputs">
+          <div class="field">
+            <label for="contractedPower">Contracted power (kW)</label>
+            <small class="es">Potencia contratada</small>
+            <select id="contractedPower">
+              <option value="2.3">2.3 kW - very low</option>
+              <option value="3.45">3.45 kW - common</option>
+              <option value="4.6" selected>4.6 kW - very common</option>
+              <option value="5.75">5.75 kW - high appliance use</option>
+              <option value="6.9">6.9 kW - high consumption</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="billingDays">Billing days</label>
+            <small class="es">Días de facturación (fijo: 30)</small>
+            <input id="billingDays" type="number" min="1" step="1" value="30" readonly aria-readonly="true" />
+          </div>
+          <div class="field">
+            <label for="energyConsumed">Energy consumed (kWh)</label>
+            <small class="es">Energía consumida</small>
+            <input id="energyConsumed" type="number" min="0" step="0.1" value="210" />
+          </div>
+          <div class="field">
+            <label for="priceKwDay">Price per kW/day (€)</label>
+            <small class="es">Precio por kW y día</small>
+            <input id="priceKwDay" type="number" min="0" step="0.0001" value="0.115" />
+          </div>
+          <div class="field">
+            <label for="priceKwh">Price per kWh (€)</label>
+            <small class="es">Precio por kWh</small>
+            <input id="priceKwh" type="number" min="0" step="0.0001" value="0.168" />
+          </div>
+        </div>
+        <div class="challenge-box power-note">
+          <strong>Spain note / <span class="es">Nota en España:</span></strong>
+          Contracted power uses normalized jumps, so students should choose one of the available levels.
+          <span class="es">La potencia contratada va por tramos normalizados y no se elige cualquier número.</span>
+        </div>
+        <div class="button-row">
+          <button class="btn-main" id="btnCalculate">Calculate</button>
+          <button class="btn-alt" id="btnShowSteps">Show steps</button>
+          <button class="btn-challenge" id="btnNewChallenge">New challenge</button>
+        </div>
+        <div class="feedback warn" id="calcStatus">Press Calculate to generate the bill. <span class="es">Pulsa Calculate para generar la factura.</span></div>
+      </section>
+
+      <section id="steps" class="steps" aria-live="polite">
+        <article class="step-card" data-step="1">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p1">P</span>
+            <div>
+              <h3 class="step-title">Billed power</h3>
+              <p class="step-sub es">Término de potencia</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">You pay for contracted power every day. <span class="es">Pagas por la potencia contratada cada día.</span></p>
+          <div class="math">$\text{Power} = P_c \cdot d \cdot p_{kW/día}$</div>
+          <div class="substitution solution-part" data-sub="power"></div>
+          <div class="result solution-part" data-result="power"></div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="2">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p2">E</span>
+            <div>
+              <h3 class="step-title">Billed energy</h3>
+              <p class="step-sub es">Término de energía</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">You pay for consumed electricity. <span class="es">Pagas por la electricidad consumida.</span></p>
+          <div class="math">$\text{Energy} = E \cdot p_{kWh}$</div>
+          <div class="substitution solution-part" data-sub="energy"></div>
+          <div class="result solution-part" data-result="energy"></div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="3">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p3">T</span>
+            <div>
+              <h3 class="step-title">Electricity tax</h3>
+              <p class="step-sub es">Impuesto eléctrico</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">A small tax applies to power plus energy. <span class="es">Se aplica un pequeño impuesto a potencia + energía.</span></p>
+          <div class="math">$\text{Tax} = 0.0511 \cdot (\text{Power} + \text{Energy})$</div>
+          <div class="substitution solution-part" data-sub="tax"></div>
+          <div class="result solution-part" data-result="tax"></div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="4">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p4">M</span>
+            <div>
+              <h3 class="step-title">Meter rental</h3>
+              <p class="step-sub es">Alquiler del contador</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">Fixed amount in every bill. <span class="es">Cantidad fija en cada factura.</span></p>
+          <div class="math">$\text{Meter} = 0.81\,\text{€}$</div>
+          <div class="substitution solution-part" data-sub="meter"></div>
+          <div class="result solution-part" data-result="meter"></div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="5">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p5">V</span>
+            <div>
+              <h3 class="step-title">VAT</h3>
+              <p class="step-sub es">IVA</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">VAT is calculated over the subtotal. <span class="es">El IVA se calcula sobre el subtotal.</span></p>
+          <div class="math">$\text{VAT} = 0.21 \cdot (\text{Power} + \text{Energy} + \text{Tax} + \text{Meter})$</div>
+          <div class="substitution solution-part" data-sub="vat"></div>
+          <div class="result solution-part" data-result="vat"></div>
+          </div>
+        </article>
+
+        <article class="step-card" data-step="6">
+          <button class="step-toggle" type="button" aria-expanded="false">
+            <span class="icon p6">$</span>
+            <div>
+              <h3 class="step-title">Total bill</h3>
+              <p class="step-sub es">Total de la factura</p>
+            </div>
+            <span class="step-chevron">+</span>
+          </button>
+          <div class="step-body" hidden>
+          <p class="explain">Add all costs to get total. <span class="es">Suma todos los costes para obtener el total.</span></p>
+          <div class="math">$\text{Total} = \text{Subtotal} + \text{VAT}$</div>
+          <div class="substitution solution-part" data-sub="total"></div>
+          <div class="result solution-part" data-result="total"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-card reflect">
+        <h2>2) Reflection questions | <span class="es">Preguntas de reflexión</span></h2>
+        <ul>
+          <li>Which part is bigger in your bill: power or energy? <span class="es">¿Cuál parte es mayor en tu factura: potencia o energía?</span></li>
+          <li>If you consume less kWh, what changes first? <span class="es">Si consumes menos kWh, ¿qué cambia primero?</span></li>
+          <li>Why does VAT increase when subtotal increases? <span class="es">¿Por qué aumenta el IVA si sube el subtotal?</span></li>
+          <li>What variable can your family control more easily? <span class="es">¿Qué variable puede controlar mejor tu familia?</span></li>
+        </ul>
+      </section>
+
+      <section class="section-card challenge">
+        <h2>3) Challenge | <span class="es">Reto</span></h2>
+        <div class="challenge-grid">
+          <div class="challenge-box" id="challengeText"></div>
+          <div class="challenge-steps">
+            <div class="guide-step">
+              <strong>Step 1:</strong> Choose one variable to change. Billing days stays fixed at 30. <span class="es">Elige una sola variable. Los días se mantienen fijos en 30.</span>
+              <div class="mode-row challenge-picker">
+                <label for="challengeVariable">Variable</label>
+                <select id="challengeVariable">
+                  <option value="energyConsumed">Energy consumed (kWh) | Energía consumida</option>
+                  <option value="contractedPower">Contracted power (kW) | Potencia contratada</option>
+                  <option value="priceKwDay">Price per kW/day | Precio kW/día</option>
+                  <option value="priceKwh">Price per kWh | Precio por kWh</option>
+                </select>
+              </div>
+            </div>
+            <div class="guide-step">
+              <strong>Step 2:</strong> Change only that variable and press Calculate.
+              <div class="small" id="challengePlanTip">Plan tip: try lowering the selected variable little by little.</div>
+            </div>
+            <div class="guide-step">
+              <strong>Step 3:</strong> Check progress.
+              <div class="progress-list">
+                <span id="checkSelectedVar" class="check-pill pending">Selected variable changed</span>
+                <span id="checkOnlyOne" class="check-pill pending">Only one variable changed</span>
+                <span id="checkTarget" class="check-pill pending">Target achieved</span>
+              </div>
+            </div>
+          </div>
+          <div class="feedback warn" id="challengeFeedback">Press Calculate to check your challenge result.</div>
+          <p class="footer-note">Tip: Try changing kWh first. <span class="es">Consejo: prueba cambiando primero los kWh.</span></p>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <p class="footer-note credits-note">
+          <span>Educational resource created by Sergio Jodral, mathematics teacher at IES Marques de Comares, with AI support.</span>
+          <span class="es credits-es">Recurso educativo creado por Sergio Jodral, profesor de Matemáticas del IES Marques de Comares, con apoyo de IA.</span>
+        </p>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
